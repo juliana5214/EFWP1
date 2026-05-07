@@ -1,0 +1,41 @@
+﻿@model EFWP1.Models.Product
+
+@{
+    ViewData["Title"] = "Detalles del producto";
+}
+
+<section class="container mt-4">
+
+    <header class="mb-4">
+        <h1 class="display-6 fw-bold">Detalles del producto</h1>
+        <p class="text-muted">Información completa del producto seleccionado.</p>
+    </header>
+
+    <article class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Nombre</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Precio</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+                <dt class="col-sm-3">Categoría</dt>
+                <dd class="col-sm-9">@Model.Category?.Name</dd>
+            </dl>
+
+        </div>
+
+        <footer class="card-footer bg-white d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">
+                Editar
+            </a>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Volver
+            </a>
+        </footer>
+    </article>
+
+</section>

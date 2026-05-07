@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var categorias = ViewBag.Categorias;
+    var productos = ViewBag.Productos;
+}
+
+<h1>Index</h1>
+
+<a asp-controller="Categories" asp-action="Create" class="btn btn-primary">
+    Crear categoría
+</a>
+
+<a asp-controller="Products" asp-action="Create" class="btn btn-success">
+    Crear producto
+</a>
+
+
+<h2 class="mt-4">Categorías</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Productos</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>    
+        @foreach (var categoria in categorias)
+        {
+            <tr>
+                <td>@categoria.CategoryId</td>
+                <td>@categoria.Name</td>
+                <td>
+                    <ul>
+                        @foreach (var producto in categoria.Products)
+                        {
+                            <li>@producto.Name ($ @producto.Price)</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <a asp-controller="Categories" asp-action="Edit" asp-route-id="@categoria.CategoryId" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-controller="Categories" asp-action="Delete" asp-route-id="@categoria.CategoryId" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<h2>Productos</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producto in productos)
+        {
+            <tr>
+                <td>@producto.ProductId</td>
+                <td>@producto.Name</td>
+                <td>$ @producto.Price</td>
+                <td>@producto.Category.Name</td>
+                <td>
+                    <a asp-controller="Products" asp-action="Edit" asp-route-id="@producto.ProductId" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-controller="Products" asp-action="Delete" asp-route-id="@producto.ProductId" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>    
+</table>
+

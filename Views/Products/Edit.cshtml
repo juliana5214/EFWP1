@@ -1,0 +1,67 @@
+﻿@model EFWP1.Models.Product
+
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<section class="container mt-4">
+
+    <header class="mb-4">
+        <h1 class="display-6 fw-bold">Editar producto</h1>
+        <p class="text-muted">Modifica la información del producto seleccionado.</p>
+    </header>
+
+    <article class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="ProductId" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Nombre del producto</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label">Precio</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="CategoryId" class="form-label">Categoría</label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.CategoryId"
+                            class="form-select">
+                    </select>
+
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <footer class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Volver
+                    </a>
+                </footer>
+            </form>
+
+        </div>
+    </article>
+
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
